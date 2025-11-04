@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificador de Viagem do Bondinho</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f7fa;
+      color: #333;
+      text-align: center;
+      padding: 40px;
+    }
+    input {
+      padding: 8px;
+      margin: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      width: 100px;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Verificador de Viagem do Bondinho</h1>
+  <p>Veja se é possível levar todos em uma única viagem.</p>
+
+  <label>Total de pessoas:</label>
+  <input type="number" id="totalPessoas" value="50"><br>
+
+  <label>Capacidade do bondinho:</label>
+  <input type="number" id="capacidadeBondinho" value="30"><br>
+
+  <button onclick="verificarViagem()">Verificar</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function verificarViagem() {
+      const totalPessoas = parseInt(document.getElementById("totalPessoas").value);
+      const capacidade = parseInt(document.getElementById("capacidadeBondinho").value);
+      const resultado = document.getElementById("resultado");
+
+      if (totalPessoas <= capacidade) {
+        resultado.textContent = "✅ É possível levar todos em uma única viagem!";
+        resultado.style.color = "green";
+      } else {
+        resultado.textContent = "❌ Não é possível levar todos em uma única viagem.";
+        resultado.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>
